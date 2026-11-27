@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PublicAPIMobileAppMod5.MainPage"
+             Title="Manga Search">
+
+    <Grid Padding="16" RowDefinitions="Auto,Auto,Auto,Auto,*" RowSpacing="10">
+        <Label Grid.Row="0"
+               Text="Search MangaDex"
+               Style="{StaticResource Headline}" />
+
+        <SearchBar Grid.Row="1"
+                   x:Name="SearchBar"
+                   Placeholder="Search by title"
+                   SearchButtonPressed="OnSearchButtonPressed" />
+
+        <HorizontalStackLayout Grid.Row="2" Spacing="10">
+            <Button Text="Search" Clicked="OnSearchClicked" />
+            <Button Text="Refresh" Clicked="OnRefreshClicked" />
+        </HorizontalStackLayout>
+
+        <Label Grid.Row="3"
+               x:Name="StatusLabel"
+               TextColor="Red"
+               IsVisible="False" />
+
+        <Grid Grid.Row="4">
+            <CollectionView x:Name="MangaCollectionView"
+                            SelectionMode="Single"
+                            SelectionChanged="OnMangaSelectionChanged">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="8" ColumnDefinitions="80,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10">
+                            <Border StrokeThickness="0" BackgroundColor="#1A000000" HeightRequest="110" WidthRequest="80" StrokeShape="RoundRectangle 8">
+                                <Image Source="{Binding CoverImageUrl}" Aspect="AspectFill" />
+                            </Border>
+
+                            <Label Grid.Column="1"
+                                   Text="{Binding Title}"
+                                   FontAttributes="Bold"
+                                   LineBreakMode="TailTruncation"
+                                   MaxLines="2" />
+
+                            <Label Grid.Column="1" Grid.Row="1"
+                                   Text="{Binding Status}"
+                                   FontSize="12" />
+
+                            <Label Grid.Column="1" Grid.Row="2"
+                                   FontSize="12">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="Year: " />
+                                        <Span Text="{Binding Year}" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <ActivityIndicator x:Name="LoadingIndicator"
+                               IsVisible="False"
+                               IsRunning="False"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center" />
+        </Grid>
+    </Grid>
+
+</ContentPage>

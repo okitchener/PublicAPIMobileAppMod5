@@ -192,6 +192,10 @@ publish/
 # in these scripts will be unencrypted
 PublishScripts/
 
+# Local submission artifacts
+PublicAPIMobileAppMod5_Submission/
+PublicAPIMobileAppMod5_Submission.zip
+
 # NuGet Packages
 *.nupkg
 # NuGet Symbol Packages
